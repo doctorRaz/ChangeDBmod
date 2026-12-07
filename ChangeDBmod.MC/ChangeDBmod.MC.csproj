@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<Import Project="..\Shared.props" Condition="Exists('..\Shared.props')" />
 	<PropertyGroup>
-		<TargetFramework>net48-windows</TargetFramework>
+		<TargetFramework>net6.0-windows</TargetFramework>
 		<Description>Переключалка баз Multicad для AutoCAD 2018+</Description>
 		<HostFamily>AC</HostFamily>
 		<HostCode>a</HostCode>
@@ -10,7 +10,9 @@
 		<DefineConstants>$(DefineConstants);AC</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup>
+	  <PackageReference Include="MultiCAD.NET" Version="23.1.6324.4405" />
+	</ItemGroup>
+	<ItemGroup>
 		<ProjectReference Include="..\MulticadInterop\MulticadInterop.csproj" />
-		<PackageReference Include="MultiCAD.NET" Version="21.0.5699.3427" />
 	</ItemGroup>
 </Project>
