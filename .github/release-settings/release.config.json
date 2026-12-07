@@ -12,6 +12,12 @@
             "projects": [
                 "ChangeDBmod.AC/ChangeDBmod.AC.csproj"
             ]
+        },
+		 {
+            "name": "ChangeDBmod.NC",
+            "projects": [
+                "ChangeDBmod.NC/ChangeDBmod.NC.csproj"
+            ]
         }
     ],
     "subProjects": [
