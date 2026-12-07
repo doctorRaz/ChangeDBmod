@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+		<PropertyGroup>
+		<TargetFramework>net6.0-windows</TargetFramework>
+		<Description>Переключалка баз Multicad для AutoCAD 2018+</Description>
+		<HostFamily>AC</HostFamily>
+		<HostCode>a</HostCode>
+	</PropertyGroup>
+	<PropertyGroup>
+		<DefineConstants>$(DefineConstants);AC</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup>
+	  <PackageReference Include="nanoCAD.Platform.NET" Version="23.1.6324.4405" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\MulticadInterop\MulticadInterop.csproj" />
+	</ItemGroup>
+</Project>

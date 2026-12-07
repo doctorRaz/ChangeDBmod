@@ -11,6 +11,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MulticadInterop", "Multicad
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ChangeDBmod.MC", "ChangeDBmod.MC\ChangeDBmod.MC.csproj", "{F2127573-08FC-4853-A609-40AE6C4A0843}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChangeDBmod.NC", "ChangeDBmod.NC\ChangeDBmod.NC.csproj", "{FCD49945-94B0-9EBA-EEA1-5CC9AF468266}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{F2127573-08FC-4853-A609-40AE6C4A0843}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F2127573-08FC-4853-A609-40AE6C4A0843}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F2127573-08FC-4853-A609-40AE6C4A0843}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FCD49945-94B0-9EBA-EEA1-5CC9AF468266}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FCD49945-94B0-9EBA-EEA1-5CC9AF468266}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FCD49945-94B0-9EBA-EEA1-5CC9AF468266}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FCD49945-94B0-9EBA-EEA1-5CC9AF468266}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
