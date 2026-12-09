@@ -159,7 +159,7 @@ dotnet build ChangeDBmod.sln
 
 В штатном сценарии тег создаётся автоматически после слияния PR с label `release`. Тип тега (`release` или `mandatory`) и его номер определяются workflow на основании версии проекта и существующих release-тегов.
 
-Готовые опубликованные версии доступны в разделе [Releases](https://github.com/doctorRaz/ChangeDBmod-dev/releases).
+Готовые опубликованные версии доступны в разделе [Releases](https://github.com/doctorRaz/ChangeDBmod/releases).
 
 ## Лицензия
 
