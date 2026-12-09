@@ -2,20 +2,10 @@
     "solution": "ChangeDBmod.sln",
     "publish": [
         {
-            "name": "ChangeDBmod.MC",
+            "name": "ChangeDBmod",
             "projects": [
-                "ChangeDBmod.MC/ChangeDBmod.MC.csproj"
-            ]
-        },
-        {
-            "name": "ChangeDBmod.AC",
-            "projects": [
-                "ChangeDBmod.AC/ChangeDBmod.AC.csproj"
-            ]
-        },
-		 {
-            "name": "ChangeDBmod.NC",
-            "projects": [
+                "ChangeDBmod.MC/ChangeDBmod.MC.csproj",
+                "ChangeDBmod.AC/ChangeDBmod.AC.csproj",
                 "ChangeDBmod.NC/ChangeDBmod.NC.csproj"
             ]
         }
