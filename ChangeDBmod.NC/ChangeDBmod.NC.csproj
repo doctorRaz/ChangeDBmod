@@ -1,12 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 		<PropertyGroup>
 		<TargetFramework>net6.0-windows</TargetFramework>
-		<Description>Переключалка баз Multicad для AutoCAD 2018+</Description>
-		<HostFamily>AC</HostFamily>
-		<HostCode>a</HostCode>
+		<Description>Переключалка баз Multicad для nanoCAD 23-27</Description>
+		<HostFamily>NC</HostFamily>
+		<HostCode>n</HostCode>
 	</PropertyGroup>
 	<PropertyGroup>
-		<DefineConstants>$(DefineConstants);AC</DefineConstants>
+		<DefineConstants>$(DefineConstants);NC</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup>
 	  <PackageReference Include="nanoCAD.Platform.NET" Version="23.1.6324.4405" />
