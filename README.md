@@ -22,28 +22,36 @@
 
 | Проект              | Назначение                                                         |
 | ------------------- | ------------------------------------------------------------------ |
-| `ChangeDBmod.MC`    | переключение баз MultiCAD для nanoCAD 21+  и AutoCAD+ СПДС  CS                      |
+| `ChangeDBmod.MC`    | переключение баз MultiCAD для nanoCAD 23+  и AutoCAD+ СПДС  CS     |
+| `ChangeDBmod.NC`    | переключение баз MultiCAD для nanoCAD 23-27  (nanoCAD 27 не работает с `ChangeDBmod.MC`)     |
 | `ChangeDBmod.AC`    | переключение баз MultiCAD для AutoCAD                              |
 | `ChangeDBmod.Tests` | автоматические тесты                                               |
 | `MulticadInterop`   | общая вспомогательная библиотека для взаимодействия с API MultiCAD |
 
 Проект `ChangeDBmod.Tests` используется для сборки и запуска тестов и не входит в публикуемые CAD-сборки.
 
-### nanoCAD
+### nanoCAD 23-26
 
 `ChangeDBmod.MC` использует API MultiCAD напрямую. Вызовы специфичных методов MultiCAD, для которых требуется совместимость между версиями API, вынесены в `MulticadInterop`.
 
-Проект собирается под `.NET Framework 4.8` и использует пакет `MultiCAD.NET` версии 21.0.5699.3427.
+Проект собирается под `.net6.0-windows` и использует пакет `MultiCAD.NET Version=23.1.6324.4405`.
+
+
+### nanoCAD 23-27
+
+`ChangeDBmod.NC` использует API MultiCAD и nanoCAD. Вызовы специфичных методов MultiCAD, для которых требуется совместимость между версиями API nanoCAD23-27, вынесены в `MulticadInterop`.
+
+Проект собирается под `.net6.0-windows` и использует пакет `nanoCAD.Platform.NET Version=23.1.6324.4405`. 
 
 ### AutoCAD
 
 `ChangeDBmod.AC` использует штатный API AutoCAD для регистрации команды и получения строки из командной строки. Взаимодействие с MultiCAD выполняется через `MulticadInterop`.
 
-Проект собирается под `.NET Framework 4.8` и использует пакет `AutoCAD.NET` версии 22.0.0.
+Проект собирается под `.NET Framework 4.8` и использует пакет `AutoCAD.NET Version=22.0.0`.
 
 Команда проверена на AutoCAD 2025 и 2026. Для использования `ChangeDBmod.MC` в AutoCAD требуется действующая лицензия СПДС CS. 
 
-`ChangeDBmod.AC` работает без лицензии, но привязан к AutoCAD. 
+`ChangeDBmod.AC` работает без лицензии СПДС (Механика), но привязан к AutoCAD. 
 
 На AutoCAD других версий работоспособность не подтверждена.
 
@@ -57,9 +65,13 @@
 
 ## Использование
 
-Команда:
+Команда для: `ChangeDBmod.NC`, `ChangeDBmod.AC`
 
 `drz_changedb`
+
+для: `ChangeDBmod.MC`
+
+`drz_changedbMC`
 
 ### Примеры
 
@@ -146,9 +158,9 @@ dotnet build ChangeDBmod.sln
    
    Тег должен указывать на нужный commit. При ручном push подходящего тега `release.yml` выполняет полный цикл проверки, сборки, тестирования и публикации.
 
-В штатном сценарии тег создаётся автоматически после слияния PR с label `publish`. Тип тега (`release` или `mandatory`) и его номер определяются workflow на основании версии проекта и существующих release-тегов.
+В штатном сценарии тег создаётся автоматически после слияния PR с label `release`. Тип тега (`release` или `mandatory`) и его номер определяются workflow на основании версии проекта и существующих release-тегов.
 
-Готовые опубликованные версии доступны в разделе [Releases](https://github.com/oiltest90-dev/ChangeDBmod-dev/releases).
+Готовые опубликованные версии доступны в разделе [Releases](https://github.com/doctorRaz/ChangeDBmod/releases).
 
 ## Лицензия
 

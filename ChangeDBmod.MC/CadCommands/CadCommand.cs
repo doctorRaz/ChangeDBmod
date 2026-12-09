@@ -17,7 +17,7 @@ namespace drz.ChangeDBmod
         /// Переключает базу данных Multicad.
         /// </summary>
         [Description("Переключение базы данных Multicad")]
-        [CommandMethod("drz_changedb", CommandFlags.NoCheck | CommandFlags.NoPrefix)]
+        [CommandMethod("drz_changedbMC", CommandFlags.NoCheck | CommandFlags.NoPrefix)]
         public static void ChangedbMod()
         {
             //https://developer.nanocad.ru/redmine/boards/4/topics/847?r=1246#message-1246
