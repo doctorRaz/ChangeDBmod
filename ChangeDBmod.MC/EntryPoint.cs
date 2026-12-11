@@ -2,17 +2,25 @@ using Multicad.Runtime;
 
 namespace drz.ChangeDBmod
 {
-    /// <summary>
-    /// Команды ChangeDBmod.
-    /// </summary>
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <seealso cref="Multicad.Runtime.IExtensionApplication" />
     public class EntryPoint : IExtensionApplication
     {
+        /// <summary>
+        /// Инициализация модуля при загрузке
+        /// </summary>
         public void Initialize()
         {
+            
             CommandInfo.ListInfo();
         }
 
+        /// <summary>
+        /// Terminates this instance.
+        /// </summary>
         public void Terminate()
         {
             //throw new System.NotImplementedException();

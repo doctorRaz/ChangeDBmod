@@ -2,7 +2,7 @@
 	
 	<PropertyGroup>
 		<TargetFramework>net6.0-windows</TargetFramework>
-		<Description>Переключалка баз Multicad для AutoCAD 2018+ и nanoCAD 23-26</Description>
+		<Description>Переключалка баз Multicad для AutoCAD и nanoCAD 23-26</Description>
 		<HostFamily>NC</HostFamily>
 		<HostCode>n</HostCode>
 	</PropertyGroup>
