@@ -25,12 +25,12 @@ public class AllInfo
 
         string msg = $"Hello {addOnInfo.ToString()} for {ñadInfo.ToString()}\n";
 
-        msg += $"drz_changedb{suf}\tÏåðåêëþ÷åíèå áàçû äàííûõ Multicad\n";
-        msg += $"drz_changedb_Info{suf}\tÈíôîðìàöèÿ î ïðîãðàììå, õîñòå è êîìàíäàõ changedb\n";
+        msg += $"drz_changedb{suf}\tПереключение базы данных Multicad\n";
+        msg += $"drz_changedb_Info{suf}\tИнформация о программе, хосте и командах changedb\n";
 
 #if DEBUG
 
-        msg += $"drz_changedb_test{suf}\tÎòïðàâêà óâåäîìëåíèÿ â Multicad (òîëüêî â ðåæèìå îòëàäêè)\n";
+        msg += $"drz_changedb_test{suf}\tОтправка уведомления в Multicad (только в режиме отладки)\n";
 #endif
         msg += "------------------------------------------";
 
