@@ -20,10 +20,13 @@ using Rtm = Teigha.Runtime;
 namespace drz.ChangeDBmod
 {
     /// <summary>
-    /// Команды ChangeDBmod.
+    /// Содержит команду вывода сведений о приложении и доступных командах.
     /// </summary>
     public class CommandInfo
     {
+        /// <summary>
+        /// Выводит сведения о приложении, CAD-хосте и зарегистрированных командах.
+        /// </summary>
         [Rtm.CommandMethod("drz_changedb_Info", Rtm.CommandFlags.Session)]
         [Description("Информация о программе, хосте и командах changedb")]
         public static void ListInfo()
