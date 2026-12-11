@@ -22,12 +22,13 @@ using Rtm = Teigha.Runtime;
 namespace drz.ChangeDBmod
 {
     /// <summary>
-    /// Команды ChangeDBmod.
+    /// Содержит вспомогательные команды, используемые при отладке.
     /// </summary>
     public class TestCommand
     {
         /// <summary>
-       
+        /// Отправляет тестовое сообщение через механизм уведомлений Multicad.
+        /// </summary>
 
 #if DEBUG
 
