@@ -5,6 +5,7 @@
 		<Description>Переключалка баз Multicad для AutoCAD и nanoCAD 23-26</Description>
 		<HostFamily>NC</HostFamily>
 		<HostCode>n</HostCode>
+		<UseWPF>true</UseWPF>
 	</PropertyGroup>
 	<PropertyGroup>
 		<DefineConstants>$(DefineConstants);MC</DefineConstants>
