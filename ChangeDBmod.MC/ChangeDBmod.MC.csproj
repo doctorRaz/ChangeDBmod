@@ -10,9 +10,9 @@
 		<DefineConstants>$(DefineConstants);MC</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup>
-		<Compile Include="..\src\**\*.cs" 				 
-				 Exclude="..\src\CadCommand\ChangedbMod.cs"
-				 Link="\%(RecursiveDir)%(Filename)%(Extension)" />
+		<Compile Include="..\src\Infrastructure\*.cs" 				 
+				
+				 Link="Infrastructure\%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="MultiCAD.NET" Version="23.1.6324.4405" />

@@ -3,8 +3,6 @@ using Multicad.DatabaseServices;
 using Multicad.Runtime;
 using System.ComponentModel;
 
-[assembly: CommandClass(typeof(drz.ChangeDBmod.ChangeDBmod))]
-
 namespace drz.ChangeDBmod
 {
     /// <summary>
@@ -18,7 +16,7 @@ namespace drz.ChangeDBmod
         /// </summary>
         [Description("Переключение базы данных Multicad")]
         [CommandMethod("drz_changedbMC", CommandFlags.NoCheck | CommandFlags.NoPrefix)]
-        public static void ChangedMC()
+        public static void ChangedbMC()
         {
             //https://developer.nanocad.ru/redmine/boards/4/topics/847?r=1246#message-1246
 

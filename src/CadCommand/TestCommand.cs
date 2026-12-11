@@ -31,7 +31,7 @@ namespace drz.ChangeDBmod
 
 #if DEBUG
 
-        [Rtm.CommandMethod("drz_notifay", Rtm.CommandFlags.Session)]
+        [Rtm.CommandMethod("drz_changedb_test", Rtm.CommandFlags.Session)]
         [Description("Отправка уведомления в Multicad")]
         public static void drz_notifay()
         {
