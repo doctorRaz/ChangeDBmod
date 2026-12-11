@@ -6,13 +6,13 @@ using System.ComponentModel;
 namespace drz.ChangeDBmod
 {
     /// <summary>
-    /// Команды ChangeDBmod.
+    /// Содержит команды управления базой данных Multicad.
     /// </summary>
 
     public class ChangeDBmod
     {
         /// <summary>
-        /// Переключает базу данных Multicad.
+        /// Запрашивает имя базы данных и устанавливает его в параметрах Multicad.
         /// </summary>
         [Description("Переключение базы данных Multicad")]
         [CommandMethod("drz_changedbMC", CommandFlags.NoCheck | CommandFlags.NoPrefix)]
