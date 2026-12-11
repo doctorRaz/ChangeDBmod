@@ -4,13 +4,12 @@ using System.Windows;
 namespace drz.ChangeDBmod
 {
     /// <summary>
-    ///
+    /// Точка входа расширения Multicad, вызываемая при загрузке и выгрузке сборки.
     /// </summary>
-    /// <seealso cref="Multicad.Runtime.IExtensionApplication" />
     public class EntryPoint : IExtensionApplication
     {
         /// <summary>
-        /// Инициализация модуля при загрузке
+        /// Выполняет инициализацию расширения и выводит сведения о доступных командах.
         /// </summary>
         public void Initialize()
         {
@@ -18,7 +17,7 @@ namespace drz.ChangeDBmod
         }
 
         /// <summary>
-        /// Terminates this instance.
+        /// Выполняет завершение работы расширения.
         /// </summary>
         public void Terminate()
         {
