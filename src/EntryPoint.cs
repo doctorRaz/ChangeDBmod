@@ -13,7 +13,7 @@ using Multicad.Runtime;
 namespace dRz.docProps
 {
     /// <summary>
-    /// Точка входа расширения docProp, вызываемая nanoCAD при загрузке и выгрузке сборки.
+    /// Точка входа расширения, вызываемая CAD-хостом при загрузке и выгрузке сборки.
     /// </summary>
     public class EntryPoint : IExtensionApplication
     {
