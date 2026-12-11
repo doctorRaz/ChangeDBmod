@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-	<Import Project="..\Shared.props" Condition="Exists('..\Shared.props')" />
+	
 	<PropertyGroup>
 		<TargetFramework>net6.0-windows</TargetFramework>
 		<Description>Переключалка баз Multicad для AutoCAD 2018+ и nanoCAD 23-26</Description>
@@ -7,10 +7,13 @@
 		<HostCode>n</HostCode>
 	</PropertyGroup>
 	<PropertyGroup>
-		<DefineConstants>$(DefineConstants);NC</DefineConstants>
+		<DefineConstants>$(DefineConstants);MC</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup>
-	  <PackageReference Include="MultiCAD.NET" Version="23.1.6324.4405" />
+		<Compile Include="..\src\**\*.cs" Link="\%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="MultiCAD.NET" Version="23.1.6324.4405" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\MulticadInterop\MulticadInterop.csproj" />

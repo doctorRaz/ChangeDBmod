@@ -8,6 +8,9 @@
 	<PropertyGroup>
 		<DefineConstants>$(DefineConstants);AC</DefineConstants>
 	</PropertyGroup>
+		<ItemGroup>
+		<Compile Include="..\src\**\*.cs" Link="\%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\MulticadInterop\MulticadInterop.csproj" />
 		<PackageReference Include="AutoCAD.NET" Version="22.0.0">
