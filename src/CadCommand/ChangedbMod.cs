@@ -1,41 +1,37 @@
 using drz.MulticadInterop;
+using dRz.docProps.Infrastructure;
 using System.ComponentModel;
+using System.Reflection;
+
+#if AC
+
+using App = Autodesk.AutoCAD.ApplicationServices;
+using Ed = Autodesk.AutoCAD.EditorInput;
+using Rtm = Autodesk.AutoCAD.Runtime;
+
+#elif NC
+
 using App = HostMgd.ApplicationServices;
 using Ed = HostMgd.EditorInput;
 using Rtm = Teigha.Runtime;
 
-[assembly: Rtm.CommandClass(typeof(drz.ChangeDBmod.CadCommand))]
+#endif
+
+//[assembly: Rtm.CommandClass(typeof(drz.ChangeDBmod.CadCommand))]
 
 namespace drz.ChangeDBmod
 {
     /// <summary>
-    /// Команды ChangeDBmod.
+    /// Содержит команды управления базой данных Multicad.
     /// </summary>
-    internal class CadCommand : Rtm.IExtensionApplication
+    public class ChangedbMod
     {
         /// <summary>
-        /// Инициализирует расширение.
-        /// </summary>
-        public void Initialize()
-        {
-#if DEBUG
-            drz_notifay();
-#endif
-        }
-
-        /// <summary>
-        /// Завершает работу расширения.
-        /// </summary>
-        public void Terminate()
-        {
-        }
-
-        /// <summary>
-        /// Переключает базу данных Multicad.
+        /// Запрашивает имя базы данных и устанавливает его в параметрах Multicad.
         /// </summary>
         [Rtm.CommandMethod("drz_changedb", Rtm.CommandFlags.Session)]
         [Description("Переключение базы данных Multicad")]
-        public void ChangedbMod()
+        public static void ChangeDB()
         {
             App.Document doc = App.Application.DocumentManager.MdiActiveDocument;
             Ed.Editor ed = doc.Editor;
@@ -55,16 +51,5 @@ namespace drz.ChangeDBmod
                 }
             }
         }
-
-#if DEBUG
-
-        [Rtm.CommandMethod("drz_notifay", Rtm.CommandFlags.Session)]
-        [Description("Отправка уведомления в Multicad")]
-        public void drz_notifay()
-        {
-            MulticadNotificator.WriteMessage("Hello Multicad");
-        }
-
-#endif
     }
 }

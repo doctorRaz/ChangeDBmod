@@ -15,7 +15,7 @@ namespace drz.MulticadInterop
         /// </summary>
         /// <param name="message">Текст сообщения.</param>
         /// <exception cref="InvalidOperationException">
-        /// Возникает, если McNotificator.CreateMessage не найден
+        /// Возникает, если метод McNotificator.CreateMessage не найден
         /// в загруженных сборках.
         /// </exception>
         public static void WriteMessage(string message)
@@ -33,8 +33,9 @@ namespace drz.MulticadInterop
 
         /// <summary>
         /// Находит метод McNotificator.CreateMessage в загруженных сборках.
-        /// Поддерживаются оба написания namespace, встречающиеся в версиях Multicad.
+        /// Поддерживаются оба написания пространства имён, встречающиеся в версиях Multicad.
         /// </summary>
+        /// <returns>Найденный метод либо <see langword="null"/>, если подходящий метод отсутствует.</returns>
         private static MethodInfo FindCreateMessage()
         {
             Stopwatch sw = Stopwatch.StartNew();

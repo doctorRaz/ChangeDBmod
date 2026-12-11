@@ -1,77 +1,51 @@
 # ChangeDBmod
 
-Дополнение для nanoCAD и AutoCAD + СПДС CS / Механика CS, позволяющее переключать базы данных MultiCAD из командной строки.
+**ChangeDBmod** — дополнение для nanoCAD и AutoCAD, которое позволяет переключать активную базу данных MultiCAD непосредственно из командной строки CAD.
 
-> [!CAUTION]
-> проект находится в разработке.\
-> Используйте на свой риск и проверяйте совместимость со своей версией CAD.
+В отличие от штатных команд `SPchangedb` и `MCchangedb`, команда ChangeDBmod доступна на уровне CAD-платформы и поддерживает пути к файлам с пробелами.
 
-## [Описание от Deepwiki](https://deepwiki.com/doctorRaz/ChangedbMod) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorRaz/ChangedbMod) 
+> [!WARNING]
+> Проект находится в разработке. Перед использованием проверь совместимость со своей версией CAD. Используй дополнение на свой риск.
 
-## Описание
+## Поддерживаемые CAD и выбор сборки
 
-**ChangeDBmod** добавляет команду:
+В релизе доступны отдельные сборки. Выбери DLL в соответствии с используемой CAD-платформой:
 
-`drz_changedb` — переключение базы данных MultiCAD.
+| Сборка | Для чего предназначена | Поддерживаемые версии |
+| --- | --- | --- |
+| `ChangeDBmod.NC.dll` | nanoCAD с MultiCAD | nanoCAD 23–27 |
+| `ChangeDBmod.MC.dll` | nanoCAD или AutoCAD с СПДС CS | nanoCAD 23–26; AutoCAD 2025–2026 |
+| `ChangeDBmod.AC.dll` | AutoCAD без зависимости от лицензии СПДС CS | AutoCAD 2025–2026 |
 
-В отличие от штатных команд `SPchangedb` и `MCchangedb`, команда доступна непосредственно из платформы. Также поддерживаются пути с пробелами.
+**Как выбрать:**
 
-## Поддерживаемые CAD
+- Для nanoCAD 23–27 используй `ChangeDBmod.NC.dll`. Для nanoCAD 27 эта сборка обязательна: `ChangeDBmod.MC.dll` с ним несовместима.
+- Для AutoCAD со СПДС CS можно использовать `ChangeDBmod.MC.dll`.
+- Для AutoCAD без лицензии СПДС CS используй `ChangeDBmod.AC.dll`. Эта сборка привязана к AutoCAD.
 
-В текущем решении находятся отдельные проекты для поддерживаемых CAD-платформ:
+Сборки используют разные API CAD-платформ. Не загружай DLL, предназначенную для другой платформы.
 
-| Проект              | Назначение                                                         |
-| ------------------- | ------------------------------------------------------------------ |
-| `ChangeDBmod.MC`    | переключение баз MultiCAD для nanoCAD 23+  и AutoCAD+ СПДС  CS     |
-| `ChangeDBmod.NC`    | переключение баз MultiCAD для nanoCAD 23-27  (nanoCAD 27 не работает с `ChangeDBmod.MC`)     |
-| `ChangeDBmod.AC`    | переключение баз MultiCAD для AutoCAD                              |
-| `ChangeDBmod.Tests` | автоматические тесты                                               |
-| `MulticadInterop`   | общая вспомогательная библиотека для взаимодействия с API MultiCAD |
+## Скачивание и установка
 
-Проект `ChangeDBmod.Tests` используется для сборки и запуска тестов и не входит в публикуемые CAD-сборки.
+1. Открой раздел [Releases](https://github.com/doctorRaz/ChangeDBmod/releases).
+2. Скачай ZIP-архив нужного релиза и распакуй его в отдельную папку.
+3. Найди DLL, соответствующую своей CAD-платформе, по таблице выше.
+4. В CAD выполни команду `NETLOAD` и укажи путь к выбранной DLL.
+5. После загрузки вызови команду ChangeDBmod, соответствующую сборке.
 
-### nanoCAD 23-26
-
-`ChangeDBmod.MC` использует API MultiCAD напрямую. Вызовы специфичных методов MultiCAD, для которых требуется совместимость между версиями API, вынесены в `MulticadInterop`.
-
-Проект собирается под `.net6.0-windows` и использует пакет `MultiCAD.NET Version=23.1.6324.4405`.
-
-
-### nanoCAD 23-27
-
-`ChangeDBmod.NC` использует API MultiCAD и nanoCAD. Вызовы специфичных методов MultiCAD, для которых требуется совместимость между версиями API nanoCAD23-27, вынесены в `MulticadInterop`.
-
-Проект собирается под `.net6.0-windows` и использует пакет `nanoCAD.Platform.NET Version=23.1.6324.4405`. 
-
-### AutoCAD
-
-`ChangeDBmod.AC` использует штатный API AutoCAD для регистрации команды и получения строки из командной строки. Взаимодействие с MultiCAD выполняется через `MulticadInterop`.
-
-Проект собирается под `.NET Framework 4.8` и использует пакет `AutoCAD.NET Version=22.0.0`.
-
-Команда проверена на AutoCAD 2025 и 2026. Для использования `ChangeDBmod.MC` в AutoCAD требуется действующая лицензия СПДС CS. 
-
-`ChangeDBmod.AC` работает без лицензии СПДС (Механика), но привязан к AutoCAD. 
-
-На AutoCAD других версий работоспособность не подтверждена.
-
-## MultiCAD Interop
-
-`MulticadInterop` — отдельная вспомогательная библиотека для взаимодействия с API MultiCAD.
-
-Она содержит общий для CAD-сборок код, связанный с вызовами MultiCAD, которые нельзя надёжно использовать напрямую из-за различий API между версиями nanoCAD.
-
-В частности, через Interop выполняются вызовы параметров MultiCAD и уведомлений. Основная логика команд при этом остаётся в соответствующем CAD-проекте.
+Не перемещай DLL отдельно от остальных файлов распакованного релиза: рядом с ней должны оставаться необходимые зависимости.
 
 ## Использование
 
-Команда для: `ChangeDBmod.NC`, `ChangeDBmod.AC`
+Команда зависит от выбранной сборки:
 
-`drz_changedb`
+| Сборка | Команда |
+| --- | --- |
+| `ChangeDBmod.NC` | `drz_changedb` |
+| `ChangeDBmod.AC` | `drz_changedb` |
+| `ChangeDBmod.MC` | `drz_changedbMC` |
 
-для: `ChangeDBmod.MC`
-
-`drz_changedbMC`
+В командной строке CAD введи команду и укажи строку подключения или путь к базе данных.
 
 ### Примеры
 
@@ -93,74 +67,11 @@ MS SQL:
 (vl-cmdf "drz_changedb" "SQL:SERVER:mc_spds9")
 ```
 
-## Сборка из исходников
+Примеры с `vl-cmdf` приведены для команды `drz_changedb`. Для сборки `ChangeDBmod.MC` используй имя команды `drz_changedbMC`.
 
-Решение: `ChangeDBmod.sln`.
+## Обратная связь
 
-В решении находятся два CAD-проекта, вспомогательная библиотека `MulticadInterop` и тестовый проект `ChangeDBmod.Tests`.
-
-Запуск тестов:
-
-```powershell
-dotnet test ChangeDBmod.Tests/ChangeDBmod.Tests.csproj
-```
-
-Сборка всего решения:
-
-```powershell
-dotnet build ChangeDBmod.sln
-```
-
-Для сборки CAD-проектов должны быть доступны соответствующие зависимости и средства сборки .NET Framework.
-
-## Автоматические сборки и публикация
-
-В репозитории используются GitHub Actions:
-
-- `ci.yml` — восстановление зависимостей, сборка всего решения и запуск тестов;
-- `create-release-tag.yml` — создание release tag после слияния PR;
-- `release.yml` — сборка и публикация релиза.
-
-Все проекты решения участвуют в обычных `restore/build/test`. При публикации используются только проекты, явно указанные в секции `publish` файла `.github/release-settings/release.config.json`.
-
-Таким образом, наличие проекта в решении само по себе не означает его публикацию. Например, `ChangeDBmod.Tests` и `MulticadInterop` участвуют в сборке, но в релиз как отдельные публикуемые проекты не включены.
-
-### Запуск публикации
-
-Публикация может быть запущена двумя способами:
-
-1. **Через PR с label `publish`.**
-   
-   После слияния PR в одну из веток `master`, `develop` или `test/master` workflow `create-release-tag.yml` проверяет наличие label `publish`. Если PR был действительно слит и label присутствует, workflow автоматически создаёт release tag и явно запускает `release.yml` для этого тега.
-
-2. **Push release tag.**
-   
-   Workflow `release.yml` запускается при push тега, соответствующего шаблонам:
-   
-   ```text
-   *-release*
-   *-mandatory*
-   ```
-   
-   Дополнительно workflow проверяет имя продукта и формат тега. Имя продукта берётся из свойства `solution` в `.github/release-settings/release.config.json`. Для текущего проекта используются теги вида:
-   
-   ```text
-   <Product>_<Major.Minor>-release<number>
-   <Product>_<Major.Minor>-mandatory<number>
-   ```
-   
-   Например:
-   
-   ```text
-   ChangeDBmod_0.6-release1
-   ChangeDBmod_0.7-mandatory1
-   ```
-   
-   Тег должен указывать на нужный commit. При ручном push подходящего тега `release.yml` выполняет полный цикл проверки, сборки, тестирования и публикации.
-
-В штатном сценарии тег создаётся автоматически после слияния PR с label `release`. Тип тега (`release` или `mandatory`) и его номер определяются workflow на основании версии проекта и существующих release-тегов.
-
-Готовые опубликованные версии доступны в разделе [Releases](https://github.com/doctorRaz/ChangeDBmod/releases).
+Если возникла проблема, сообщи о ней в [Issues](https://github.com/doctorRaz/ChangeDBmod/issues). Укажи версию CAD, выбранную сборку и текст сообщения об ошибке. Это поможет воспроизвести проблему.
 
 ## Лицензия
 

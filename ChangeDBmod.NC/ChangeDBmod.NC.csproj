@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-		<PropertyGroup>
+	<PropertyGroup>
 		<TargetFramework>net6.0-windows</TargetFramework>
 		<Description>Переключалка баз Multicad для nanoCAD 23-27</Description>
 		<HostFamily>NC</HostFamily>
@@ -9,7 +9,10 @@
 		<DefineConstants>$(DefineConstants);NC</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup>
-	  <PackageReference Include="nanoCAD.Platform.NET" Version="23.1.6324.4405" />
+		<Compile Include="..\src\**\*.cs" Link="\%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="nanoCAD.Platform.NET" Version="23.1.6324.4405" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\MulticadInterop\MulticadInterop.csproj" />

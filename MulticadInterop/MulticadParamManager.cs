@@ -13,12 +13,12 @@ namespace drz.MulticadInterop
         private static readonly MethodInfo SetParamMethod = FindSetParam();
 
         /// <summary>
-        /// Устанавливает параметр Multicad.
+        /// Устанавливает значение параметра Multicad.
         /// </summary>
-        /// <param name="value">Значение параметра.</param>
+        /// <param name="value">Значение, передаваемое параметру.</param>
         /// <param name="parameter">Идентификатор параметра Multicad.</param>
         /// <exception cref="InvalidOperationException">
-        /// Возникает, если API Multicad не найден в загруженных сборках.
+        /// Возникает, если метод McParamManager.SetParam не найден в загруженных сборках.
         /// </exception>
         public static void SetParam(string value, int parameter)
         {
@@ -33,8 +33,9 @@ namespace drz.MulticadInterop
 
         /// <summary>
         /// Находит метод McParamManager.SetParam в загруженных сборках.
-        /// Поддерживаются оба написания namespace, встречающиеся в версиях Multicad.
+        /// Поддерживаются оба написания пространства имён, встречающиеся в версиях Multicad.
         /// </summary>
+        /// <returns>Найденный метод либо <see langword="null"/>, если подходящий метод отсутствует.</returns>
         private static MethodInfo FindSetParam()
         {
             Stopwatch sw = Stopwatch.StartNew();
