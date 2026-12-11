@@ -1,5 +1,4 @@
 ﻿using drz.ChangeDBmod;
-using dRz.docProps.Infrastructure;
 
 #if AC
 using Autodesk.AutoCAD.Runtime;
