@@ -2,8 +2,15 @@ using System.Reflection;
 
 namespace dRz.docProps.Infrastructure;
 
+/// <summary>
+/// Формирует сводное текстовое представление сведений о расширении, CAD-хосте и его командах.
+/// </summary>
 public class AllInfo
 {
+    /// <summary>
+    /// Собирает сведения о расширении, CAD-хосте и доступных командах.
+    /// </summary>
+    /// <returns>Многострочная строка с информацией о приложении и командах.</returns>
     public static string Info()
     {
         string suf = "";
@@ -12,18 +19,18 @@ public class AllInfo
         suf = "MC";   
 #endif
 
-        CadInfo �adInfo = new();
+        CadInfo ñadInfo = new();
 
         AddOnInfo addOnInfo = new(Assembly.GetExecutingAssembly());
 
-        string msg = $"Hello {addOnInfo.ToString()} for {�adInfo.ToString()}\n";
+        string msg = $"Hello {addOnInfo.ToString()} for {ñadInfo.ToString()}\n";
 
-        msg += $"drz_changedb{suf}\t������������ ���� ������ Multicad\n";
-        msg += $"drz_changedb_Info{suf}\t���������� � ���������, ����� � �������� changedb\n";
+        msg += $"drz_changedb{suf}\tÏåðåêëþ÷åíèå áàçû äàííûõ Multicad\n";
+        msg += $"drz_changedb_Info{suf}\tÈíôîðìàöèÿ î ïðîãðàììå, õîñòå è êîìàíäàõ changedb\n";
 
 #if DEBUG
 
-        msg += $"drz_changedb_test{suf}\t�������� ����������� � Multicad (������ � ������ �������)\n";
+        msg += $"drz_changedb_test{suf}\tÎòïðàâêà óâåäîìëåíèÿ â Multicad (òîëüêî â ðåæèìå îòëàäêè)\n";
 #endif
         msg += "------------------------------------------";
 
