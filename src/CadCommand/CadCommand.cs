@@ -1,9 +1,22 @@
 using drz.MulticadInterop;
 using System.ComponentModel;
 
+#if AC
+
 using App = Autodesk.AutoCAD.ApplicationServices;
 using Ed = Autodesk.AutoCAD.EditorInput;
 using Rtm = Autodesk.AutoCAD.Runtime;
+
+#elif NC
+
+using drz.MulticadInterop;
+using System.ComponentModel;
+using App = HostMgd.ApplicationServices;
+using Ed = HostMgd.EditorInput;
+using Rtm = Teigha.Runtime;
+
+#endif
+
 
 [assembly: Rtm.CommandClass(typeof(drz.ChangeDBmod.CadCommand))]
 
@@ -50,7 +63,10 @@ namespace drz.ChangeDBmod
 
             if (Ed.PromptStatus.OK == pr.Status)
             {
-                MulticadParamManager.SetParam(pr.StringResult, 9);
+                if (!string.IsNullOrWhiteSpace(pr.StringResult))
+                {
+                    MulticadParamManager.SetParam(pr.StringResult, 9);
+                }
             }
         }
 

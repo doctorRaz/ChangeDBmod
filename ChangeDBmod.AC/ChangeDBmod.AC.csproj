@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-		<PropertyGroup>
+	<PropertyGroup>
 		<TargetFramework>net48-windows</TargetFramework>
 		<Description>Переключалка баз Multicad для AutoCAD 2018+</Description>
 		<HostFamily>AC</HostFamily>
@@ -8,7 +8,7 @@
 	<PropertyGroup>
 		<DefineConstants>$(DefineConstants);AC</DefineConstants>
 	</PropertyGroup>
-		<ItemGroup>
+	<ItemGroup>
 		<Compile Include="..\src\**\*.cs" Link="\%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 	<ItemGroup>
