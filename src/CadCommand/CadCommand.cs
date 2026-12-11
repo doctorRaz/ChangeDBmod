@@ -1,5 +1,7 @@
 using drz.MulticadInterop;
+using dRz.docProps.Infrastructure;
 using System.ComponentModel;
+using System.Reflection;
 
 #if AC
 
@@ -9,47 +11,27 @@ using Rtm = Autodesk.AutoCAD.Runtime;
 
 #elif NC
 
-using drz.MulticadInterop;
-using System.ComponentModel;
 using App = HostMgd.ApplicationServices;
 using Ed = HostMgd.EditorInput;
 using Rtm = Teigha.Runtime;
 
 #endif
 
-
-[assembly: Rtm.CommandClass(typeof(drz.ChangeDBmod.CadCommand))]
+//[assembly: Rtm.CommandClass(typeof(drz.ChangeDBmod.CadCommand))]
 
 namespace drz.ChangeDBmod
 {
     /// <summary>
     /// Команды ChangeDBmod.
     /// </summary>
-    internal class CadCommand : Rtm.IExtensionApplication
+    public class CadCommand
     {
-        /// <summary>
-        /// Инициализирует расширение.
-        /// </summary>
-        public void Initialize()
-        {
-#if DEBUG
-            drz_notifay();
-#endif
-        }
-
-        /// <summary>
-        /// Завершает работу расширения.
-        /// </summary>
-        public void Terminate()
-        {
-        }
-
         /// <summary>
         /// Переключает базу данных Multicad.
         /// </summary>
         [Rtm.CommandMethod("drz_changedb", Rtm.CommandFlags.Session)]
         [Description("Переключение базы данных Multicad")]
-        public void ChangedbMod()
+        public static void ChangedbMod()
         {
             App.Document doc = App.Application.DocumentManager.MdiActiveDocument;
             Ed.Editor ed = doc.Editor;
@@ -70,11 +52,44 @@ namespace drz.ChangeDBmod
             }
         }
 
+        [Rtm.CommandMethod("drz_changedb_Info", Rtm.CommandFlags.Session)]
+        [Description("Информация о программе, хосте и командах changedb")]
+        public static void ListCMD()
+        {
+            CadInfo сadInfo = new();
+
+            AddOnInfo addOnInfo = new(Assembly.GetExecutingAssembly());
+
+            string msg = $"Hello {addOnInfo.ToString()} for {сadInfo.ToString()}\n";
+
+            msg += "drz_changedb\tПереключение базы данных Multicad\n";
+            msg += "drz_changedb_Info\tИнформация о программе, хосте и командах changedb\n";
+
+#if DEBUG
+
+            msg += "drz_notifay\tОтправка уведомления в Multicad (только в режиме отладки)\n";
+#endif
+            msg += "------------------------------------------";
+
+            App.Document doc = App.Application.DocumentManager.MdiActiveDocument;
+
+            if (doc == null)
+            {
+                App.Application.ShowAlertDialog(msg);
+
+                return;
+            }
+
+            Ed.Editor ed = doc.Editor;
+
+            ed.WriteMessage(msg);
+        }
+
 #if DEBUG
 
         [Rtm.CommandMethod("drz_notifay", Rtm.CommandFlags.Session)]
         [Description("Отправка уведомления в Multicad")]
-        public void drz_notifay()
+        public static void drz_notifay()
         {
             MulticadNotificator.WriteMessage("Hello Multicad");
         }

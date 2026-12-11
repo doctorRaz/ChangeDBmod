@@ -1,5 +1,13 @@
-﻿using dRz.docProps.NC.CadCommands.Services;
+﻿using drz.ChangeDBmod;
+using dRz.docProps.Infrastructure;
+
+#if AC
+using Autodesk.AutoCAD.Runtime;
+#elif NC
+
 using Teigha.Runtime;
+
+#endif
 
 namespace dRz.docProps
 {
@@ -13,7 +21,11 @@ namespace dRz.docProps
         /// </summary>
         public void Initialize()
         {
-            ListCMDInfo.ListCMD();//выводим список команд с описаниями
+            CadCommand.ListCMD();//выводим список команд с описаниями
+
+#if DEBUG
+            CadCommand.drz_notifay();
+#endif
         }
 
         /// <summary>
