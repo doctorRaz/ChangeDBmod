@@ -7,13 +7,13 @@ using System.ComponentModel;
 namespace drz.ChangeDBmod
 {
     /// <summary>
-    /// Команды ChangeDBmod.
+    /// Содержит команду вывода сведений о приложении и доступных командах.
     /// </summary>
 
     public class CommandInfo
     {
         /// <summary>
-        /// Переключает базу данных Multicad.
+        /// Выводит сведения о приложении, CAD-хосте и зарегистрированных командах через уведомление Multicad.
         /// </summary>
         [Description("Информация о программе, хосте и командах changedb")]
         [CommandMethod("drz_changedb_InfoMC", CommandFlags.NoCheck | CommandFlags.NoPrefix)]
