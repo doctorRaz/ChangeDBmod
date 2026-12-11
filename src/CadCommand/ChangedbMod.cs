@@ -22,12 +22,12 @@ using Rtm = Teigha.Runtime;
 namespace drz.ChangeDBmod
 {
     /// <summary>
-    /// Команды ChangeDBmod.
+    /// Содержит команды управления базой данных Multicad.
     /// </summary>
     public class ChangedbMod
     {
         /// <summary>
-        /// Переключает базу данных Multicad.
+        /// Запрашивает имя базы данных и устанавливает его в параметрах Multicad.
         /// </summary>
         [Rtm.CommandMethod("drz_changedb", Rtm.CommandFlags.Session)]
         [Description("Переключение базы данных Multicad")]
