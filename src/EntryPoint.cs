@@ -3,8 +3,10 @@
 #if AC
 using Autodesk.AutoCAD.Runtime;
 #elif NC
-
 using Teigha.Runtime;
+#elif MC
+
+using Multicad.Runtime;
 
 #endif
 
@@ -20,10 +22,10 @@ namespace dRz.docProps
         /// </summary>
         public void Initialize()
         {
-            CadCommand.ListCMD();//выводим список команд с описаниями
+            CommandInfo.ListInfo();//выводим список команд с описаниями
 
 #if DEBUG
-            CadCommand.drz_notifay();
+            TestCommand.drz_notifay();
 #endif
         }
 

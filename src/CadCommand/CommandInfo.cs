@@ -15,46 +15,25 @@ using App = HostMgd.ApplicationServices;
 using Ed = HostMgd.EditorInput;
 using Rtm = Teigha.Runtime;
 
+
 #endif
 
-//[assembly: Rtm.CommandClass(typeof(drz.ChangeDBmod.CadCommand))]
+//[assembly: Rtm.CommandClass(typeof(drz.ChangeDBmod.ChangeDBmod))]
 
 namespace drz.ChangeDBmod
 {
     /// <summary>
     /// Команды ChangeDBmod.
     /// </summary>
-    public class CadCommand
+    public class CommandInfo
     {
-        /// <summary>
-        /// Переключает базу данных Multicad.
-        /// </summary>
-        [Rtm.CommandMethod("drz_changedb", Rtm.CommandFlags.Session)]
-        [Description("Переключение базы данных Multicad")]
-        public static void ChangedbMod()
-        {
-            App.Document doc = App.Application.DocumentManager.MdiActiveDocument;
-            Ed.Editor ed = doc.Editor;
 
-            Ed.PromptStringOptions opts = new Ed.PromptStringOptions("enter base:")
-            {
-                AllowSpaces = true
-            };
-
-            Ed.PromptResult pr = ed.GetString(opts);
-
-            if (Ed.PromptStatus.OK == pr.Status)
-            {
-                if (!string.IsNullOrWhiteSpace(pr.StringResult))
-                {
-                    MulticadParamManager.SetParam(pr.StringResult, 9);
-                }
-            }
-        }
-
-        [Rtm.CommandMethod("drz_changedb_Info", Rtm.CommandFlags.Session)]
+#if !MC
+        [CommandMethod("drz_changedb_Info", Rtm.CommandFlags.Session)]
         [Description("Информация о программе, хосте и командах changedb")]
-        public static void ListCMD()
+
+#endif
+        public static void ListInfo()
         {
             CadInfo сadInfo = new();
 
@@ -84,16 +63,5 @@ namespace drz.ChangeDBmod
 
             ed.WriteMessage(msg);
         }
-
-#if DEBUG
-
-        [Rtm.CommandMethod("drz_notifay", Rtm.CommandFlags.Session)]
-        [Description("Отправка уведомления в Multicad")]
-        public static void drz_notifay()
-        {
-            MulticadNotificator.WriteMessage("Hello Multicad");
-        }
-
-#endif
     }
 }
