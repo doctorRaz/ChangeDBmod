@@ -1,4 +1,7 @@
+using System;
 using System.Diagnostics;
+using System.IO;
+
 
 namespace dRz.docProps.Infrastructure;
 
@@ -18,8 +21,9 @@ public sealed class CadInfo
 
         try
         {
+            using Process process = Process.GetCurrentProcess();
             // Environment.ProcessPath заменяет получение пути через Process и резервный WinAPI-вызов.
-            string? exePath = Environment.ProcessPath;
+            string? exePath = process.MainModule?.FileName;
 
             if (string.IsNullOrEmpty(exePath))
             {

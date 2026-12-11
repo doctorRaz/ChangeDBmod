@@ -1,3 +1,4 @@
+using System;
 using System.Reflection;
 
 namespace dRz.docProps.Infrastructure;
