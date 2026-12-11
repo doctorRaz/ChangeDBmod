@@ -4,7 +4,7 @@ using System.Reflection;
 namespace dRz.docProps.Infrastructure;
 
 /// <summary>
-/// Формирует текстовое представление сведений о сборке docProp.
+/// Формирует текстовое представление сведений о сборке расширения.
 /// </summary>
 public class AddOnInfo
 {
