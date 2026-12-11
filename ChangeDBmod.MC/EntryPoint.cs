@@ -14,7 +14,6 @@ namespace drz.ChangeDBmod
         /// </summary>
         public void Initialize()
         {
-            MessageBox.Show("Test", "ChangeDBmod.MC", MessageBoxButton.OK, MessageBoxImage.Information);
             CommandInfo.ListInfo();
         }
 
