@@ -1,17 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-	
+
 	<PropertyGroup>
 		<TargetFramework>net6.0-windows</TargetFramework>
 		<Description>Переключалка баз Multicad для AutoCAD и nanoCAD 23-26</Description>
 		<HostFamily>NC</HostFamily>
 		<HostCode>n</HostCode>
-		<UseWPF>true</UseWPF>
 	</PropertyGroup>
 	<PropertyGroup>
 		<DefineConstants>$(DefineConstants);MC</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup>
-		<Compile Include="..\src\Infrastructure\*.cs" 				 
+		<Compile Include="..\src\Infrastructure\*.cs"
 				
 				 Link="Infrastructure\%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>

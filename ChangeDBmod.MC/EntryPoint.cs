@@ -1,5 +1,4 @@
 using Multicad.Runtime;
-using System.Windows;
 
 namespace drz.ChangeDBmod
 {
